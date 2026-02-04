@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>Borang Maklum Balas Minit Mesyuarat Kurikulum</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{font-family:Arial;background:#f4f6f8;padding:20px}
+.container{max-width:900px;margin:auto;background:#fff;padding:25px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+h1,h2{text-align:center}
+label{margin-top:15px;display:block;font-weight:bold}
+input,select,textarea{width:100%;padding:10px;margin-top:5px;border-radius:6px;border:1px solid #ccc}
+button{margin-top:20px;padding:12px;background:#2c3e50;color:#fff;border:none;border-radius:8px;font-size:16px;width:100%}
+button:hover{background:#1a252f}
+.btn-link{background:#16a085;margin-bottom:15px}
+.btn-link:hover{background:#12876f}
+.success{display:none;background:#e8f8f5;padding:15px;border-radius:8px;text-align:center;margin-top:20px}
+
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{border:1px solid #000;padding:8px;vertical-align:top}
+th{background:#f2f2f2;width:30%}
+
+@media print{
+ body *{visibility:hidden}
+ #paparCetak, #paparCetak *{visibility:visible}
+ #paparCetak{position:absolute;left:0;top:0;width:100%}
+}
+</style>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgpiODOGmXHew4GvRxv7rvF44g_kObkwPFMIRB9q-Th79-pH_C9HKLIrN7RidwYQjm/exec";
+const MINIT_PDF_URL = "https://drive.google.com/file/d/1kyBmoTuR0FZm14DKj38CbOF3YRB_DJB3/view?usp=share_link";
+
+/* AUTO MUKA SURAT */
+const mukaSuratMap = {
+ "1.0":1,"1.1":1,"1.2":1,
+ "2.0":2,
+ "3.0":2,"3.1":2,"3.2":2,"3.3":2,
+ "4.0":3,
+ "5.0":3,"5.1":3,"5.1.1":3,"5.1.2":3,
+ "5.2":4,"5.2.1":4,"5.2.2":4,
+ "5.3":4,"5.3.1":4,"5.3.2":4,"5.3.3":4,"5.3.4":5,"5.3.5":5,
+ "5.4":5,"5.4.1":5,"5.4.2":5,"5.4.3":6,"5.4.4":6,
+ "5.5":6,"5.5.1":6,"5.5.2":6,"5.5.3":6,"5.5.4":6,
+ "5.6":6,"5.6.1":6,
+ "6.0":7,
+ "9.0":7
+};
+
+function setMukaSurat(){
+ const kod = item_minit.value.split(" ")[0];
+ muka.value = mukaSuratMap[kod]
+   ? "Muka Surat " + mukaSuratMap[kod]
+   : "";
+}
+
+function bukaMinit(){
+ window.open(MINIT_PDF_URL,"_blank");
+}
+
+function hantarBorang(){
+
+ const data = {
+  nama:nama.value,
+  unit:unit.value,
+  tarikh:tarikh.value,
+  item_minit:item_minit.value,
+  muka:muka.value,
+  tindakan:tindakan.value,
+  maklumbalas:maklumbalas.value
+ };
+
+ fetch(SCRIPT_URL,{
+  method:"POST",
+  mode:"no-cors",
+  headers:{"Content-Type":"application/x-www-form-urlencoded"},
+  body:new URLSearchParams(data)
+ }).then(()=>{
+  c_nama.innerText=data.nama;
+  c_unit.innerText=data.unit;
+  c_tarikh.innerText=data.tarikh;
+  c_item.innerText=data.item_minit;
+  c_muka.innerText=data.muka;
+  c_tindakan.innerText=data.tindakan || "-";
+  c_maklumbalas.innerText=data.maklumbalas;
+
+  borang.style.display="none";
+  success.style.display="block";
+  paparCetak.style.display="block";
+ });
+
+ return false;
+}
+</script>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Borang Maklum Balas<br>Minit Mesyuarat Kurikulum Bil. 1/2026</h1>
+
+<button type="button" class="btn-link" onclick="bukaMinit()">
+📄 Buka Minit Mesyuarat (PDF)
+</button>
+
+<form id="borang" onsubmit="return hantarBorang()">
+
+<label>Nama Guru</label>
+<input id="nama" required>
+
+<label>Jawatan / Unit</label>
+<input id="unit">
+
+<label>Tarikh Mesyuarat</label>
+<input type="date" id="tarikh" required>
+
+<label>Pilih Item Minit Mesyuarat</label>
+<select id="item_minit" onchange="setMukaSurat()" required>
+<option value="">-- Pilih Item Minit Mesyuarat --</option>
+
+<option>1.0 Perutusan Pengerusi</option>
+<option>1.1 Ucapan terima kasih atas komitmen guru sesi lalu</option>
+<option>1.2 Pencapaian membanggakan warga sekolah</option>
+
+<option>2.0 Pengesahan Minit Mesyuarat Kurikulum Bil. 3/2025</option>
+
+<option>3.0 Perkara-perkara Berbangkit</option>
+<option>3.1 Penggunaan DELIMa oleh murid</option>
+<option>3.2 Cadangan penyediaan komputer dan Google Classroom</option>
+<option>3.3 Pemakluman SPLKPM dan modul latihan</option>
+
+<option>4.0 Pengesahan Jawatankuasa Kurikulum Tahun 2026</option>
+
+<option>5.0 Laporan Unit Kurikulum</option>
+<option>5.1 KPI dan TOV</option>
+<option>5.1.1 Sasaran KPI dan peratus lulus UASA</option>
+<option>5.1.2 Penetapan TOV murid Tahun 4</option>
+
+<option>5.2 PBD dan UASA</option>
+<option>5.2.1 Isu ketidakselarasan UASA dan PBD</option>
+<option>5.2.2 Penetapan target PBD Tahun 1</option>
+
+<option>5.3 Pengurusan Panitia</option>
+<option>5.3.1 Kekerapan mesyuarat panitia</option>
+<option>5.3.2 One Page Report (OPR)</option>
+<option>5.3.3 Isu penulisan murid</option>
+<option>5.3.4 Laporan kewangan panitia</option>
+<option>5.3.5 Penyelarasan penulisan RPH</option>
+
+<option>5.4 Pembangunan Profesionalisme Guru</option>
+<option>5.4.1 PLC</option>
+<option>5.4.2 Perkongsian amalan terbaik</option>
+<option>5.4.3 Pelaksanaan e-RPH</option>
+<option>5.4.4 Pemerkasaan dewan bermaklumat</option>
+
+<option>5.5 Pengajaran dan Pembelajaran</option>
+<option>5.5.1 Fail rekod mengajar</option>
+<option>5.5.2 DSKP dan dokumen prestasi</option>
+<option>5.5.3 Penghantaran RPH</option>
+<option>5.5.4 Amalan PdP bilik darjah</option>
+
+<option>5.6 Jadual Bilik Khas</option>
+<option>5.6.1 Penggunaan makmal komputer</option>
+
+<option>6.0 Hal-hal Lain</option>
+<option>9.0 Penutup</option>
+</select>
+
+<label>Muka Surat</label>
+<input id="muka" readonly>
+
+<label>Tindakan</label>
+<textarea id="tindakan" rows="3"></textarea>
+
+<label>Maklum Balas</label>
+<textarea id="maklumbalas" rows="3" required></textarea>
+
+<button type="submit">Hantar Maklum Balas</button>
+</form>
+
+<div id="success" class="success">
+<strong>Maklum balas berjaya dihantar.</strong>
+<button onclick="window.print()">Cetak / PDF</button>
+</div>
+
+<div id="paparCetak" style="display:none;">
+<h2>BORANG MAKLUM BALAS MINIT MESYUARAT KURIKULUM</h2>
+<table>
+<tr><th>Nama Guru</th><td id="c_nama"></td></tr>
+<tr><th>Jawatan / Unit</th><td id="c_unit"></td></tr>
+<tr><th>Tarikh</th><td id="c_tarikh"></td></tr>
+<tr><th>Item Minit Mesyuarat</th><td id="c_item"></td></tr>
+<tr><th>Muka Surat</th><td id="c_muka"></td></tr>
+<tr><th>Tindakan</th><td id="c_tindakan"></td></tr>
+<tr><th>Maklum Balas</th><td id="c_maklumbalas"></td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>
